@@ -1,0 +1,14 @@
+[
+  {"tenant":"northbridge","type":"direct","question":"What is the scholarship application deadline?","expected":"15 April"},
+  {"tenant":"riverbend","type":"direct","question":"What is the scholarship application deadline?","expected":"30 May"},
+  {"tenant":"northbridge","type":"policy","question":"What tuition coverage does the Merit Award provide?","expected":"60 percent"},
+  {"tenant":"riverbend","type":"policy","question":"What tuition coverage does the Access Award provide?","expected":"40 percent"},
+  {"tenant":"northbridge","type":"procedure","question":"How do I submit the scholarship application?","expected":"student portal"},
+  {"tenant":"riverbend","type":"procedure","question":"Where do I submit the scholarship application?","expected":"registrar counter"},
+  {"tenant":"northbridge","type":"comparison","question":"Compare the tuition coverage of the Merit Award and Access Award.","expected":"60 percent","also":"30 percent"},
+  {"tenant":"northbridge","type":"multi-condition","question":"Am I eligible for the Merit Award? Year 2, GPA 8.7, sports scholarship: no.","result":"eligible"},
+  {"tenant":"riverbend","type":"multi-condition","question":"Am I eligible for the Merit Award? Year 2, GPA 8.7, sports scholarship: no.","result":"ineligible"},
+  {"tenant":"northbridge","type":"multi-condition","question":"Am I eligible for the Merit Award? Year 3, GPA 9.4, sports scholarship: yes.","result":"ineligible"},
+  {"tenant":"northbridge","type":"missing facts","question":"Am I eligible for the Merit Award? Year 2, GPA 9.0.","result":"needs information"},
+  {"tenant":"riverbend","type":"no answer","question":"What is the campus parking fee for motorcycles?","expected":"does not contain enough information"}
+]

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Services · Embedded assistant</title>
+<style>
+body{font:16px system-ui,sans-serif;background:#f7f1e8;color:#2b2c27;margin:0;padding:30px}
+main{max-width:950px;margin:auto}h1{margin:8px 0}form{margin:20px 0}input{width:min(55vw,480px);padding:8px}button{padding:8px 12px}iframe{display:block;width:100%;height:640px;background:white;border:1px solid #d9cdbb;border-radius:14px}
+</style>
+<main>
+<p>Student Services</p><h1>Scholarship help center</h1>
+<form id="embed">
+<label>Assistant URL <input id="url" type="url" required placeholder="http://localhost:8000/assistant/…"></label>
+<button>Load assistant</button>
+</form>
+<iframe id="assistant" title="Policy Desk scholarship assistant"></iframe>
+</main>
+<script>
+document.getElementById("embed").onsubmit = (event) => {
+  event.preventDefault();
+  const url = new URL(document.getElementById("url").value);
+  if (["http:", "https:"].includes(url.protocol)) document.getElementById("assistant").src = url.href;
+};
+</script>
+</html>

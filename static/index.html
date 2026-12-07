@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy Desk</title><link rel="stylesheet" href="/static/style.css"><script type="module" src="/static/dashboard.js"></script></head>
+<body><header class="bar"><a class="brand" href="/"><span class="mark" aria-hidden="true">P</span> Policy Desk</a><button id="logout" class="quiet" hidden>Sign out</button></header>
+<main>
+<div id="notice" role="status" hidden></div>
+<section id="auth" class="card auth" hidden>
+  <h1 id="auth-title">Sign in</h1>
+  <p class="muted">Manage your documents and public assistant.</p>
+  <form id="auth-form">
+    <label id="org-label" hidden>Organization name<input id="org" name="name" minlength="2" maxlength="80" autocomplete="organization" disabled></label>
+    <label>Work email<input name="email" type="email" autocomplete="username" required></label>
+    <label>Password<input id="password" name="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required></label>
+    <button id="auth-submit" type="submit">Sign in</button>
+  </form>
+  <button id="toggle-auth" class="link">Create an organization</button>
+</section>
+<div id="dashboard" hidden>
+  <div class="hero"><div><p class="eyebrow">Organization dashboard</p><h1 id="org-name"></h1><p id="email" class="muted"></p></div><p id="mode" class="mode"></p></div>
+  <section class="stats" aria-label="Usage">
+    <div class="card"><span id="total">0</span><p>Questions asked</p></div>
+    <div class="card"><span id="answered">0</span><p>Answers with sources</p></div>
+    <div class="card"><span id="unanswered">0</span><p>Without a sourced answer</p></div>
+  </section>
+  <div class="columns">
+    <section class="card"><div class="section-head"><h2>Knowledge base</h2><span id="usage" class="muted"></span></div>
+    <p class="muted">Text-based PDFs up to 20 pages and 10 MB each.</p>
+    <form id="upload"><label>Choose a PDF<input name="file" type="file" accept=".pdf,application/pdf" required></label><button type="submit">Upload PDF</button></form>
+    <ul id="documents" class="documents"></ul></section>
+    <section class="card"><h2>Public assistant</h2><p class="muted">Anyone with the link can ask about your documents.</p>
+      <label>Assistant URL<input id="assistant-url" readonly></label>
+      <div class="actions"><a id="open-chat" class="button" target="_blank" rel="noopener">Open assistant</a><button id="copy-url" class="quiet">Copy URL</button></div>
+      <label>Embed code<textarea id="embed-code" readonly rows="4"></textarea></label>
+      <div class="actions"><button id="copy-embed" class="quiet">Copy embed code</button><button id="rotate" class="link">Regenerate link</button></div>
+    </section>
+  </div>
+<!-- </div></main><footer>Policy Desk · Document-grounded assistance</footer></body></html> -->
